@@ -1,0 +1,55 @@
+<div>
+  <h1>Welcome to the Home Page</h1>
+  <p>This is a json practice page.</p>
+</div>
+
+<hr />
+
+<!-- USER LIST -->
+<div>
+  <h2>User List</h2>
+
+  <ul>
+    @for (user of users; track user.id) {
+      <li>
+        <strong>Name:</strong> {{ user.name }} <br />
+        <strong>Email:</strong> {{ user.email }} <br />
+        <strong>Status:</strong> {{ user.isActive ? 'Active' : 'Inactive' }} <br /><br />
+
+        <button (click)="editUser(user)">Edit</button>
+        <button (click)="patchUserStatus(user.id, user.isActive)">
+          {{ user.isActive ? 'Deactivate' : 'Activate' }}
+        </button>
+      </li>
+    }
+  </ul>
+
+  <button (click)="getUsers()">Refresh Users</button>
+</div>
+
+<hr />
+
+<!-- ADD / UPDATE FORM -->
+<div>
+  <h1>Add / Update User</h1>
+
+  <form>
+    <label>Name:</label>
+    <input type="text" name="name" [(ngModel)]="newUser.name" placeholder="name" />
+    <br /><br />
+
+    <label>Email:</label>
+    <input type="email" name="email" [(ngModel)]="newUser.email" placeholder="email" />
+    <br /><br />
+
+    <label>Is Active:</label>
+    <input type="checkbox" name="isActive" [(ngModel)]="newUser.isActive" />
+    <br /><br />
+  </form>
+
+  <button (click)="addUserOrUpdate()">
+    {{ newUser.id ? 'Update User' : 'Add User' }}
+  </button>
+
+  <button (click)="resetForm()">Reset</button>
+</div>
